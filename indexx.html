@@ -92,7 +92,18 @@
         
         ub.onclick=()=>{if(pi.value.trim().toUpperCase()===pw){gc.style.display='block';pe.textContent='✅ Пароль верен!';pe.style.color='#0f0';setTimeout(()=>pe.textContent='',2000);}else pe.textContent='❌ Неверный ключ.';};
         st.onclick=()=>{if(t)clearInterval(t);tl=100;ga=true;fr=false;td.textContent=tl;gm.innerHTML='';td.style.color='#0f0';t=setInterval(()=>{if(tl>0&&ga){tl--;td.textContent=tl;}if(tl===0){clearInterval(t);if(!fr){gm.innerHTML='❌ Время вышло. Попробуй снова.';ga=false;}}},100);};
-        cm.onclick=()=>{if(tl===33&&ga&&!fr){fr=true;clearInterval(t);gm.innerHTML='🎉 ТЫ УСЛЫШАЛ ТИШИНУ! 🎉<br><br>✨ KAIROS исчез туда, где время замирает ✨<br><br><strong>RDGCTF{the_silence_between_the_seconds}</strong>';td.style.color='#ffaa44';ga=false;}else if(!ga)gm.innerHTML='Сначала запусти таймер!';else if(tl!==33)gm.innerHTML=`Не тот момент (сейчас ${tl} сек). Нужно ровно 33.`;};
+        cm.onclick=()=>{
+            if(tl===33&&ga&&!fr){
+                fr=true;
+                clearInterval(t);
+                const encryptedFlag = "4c434653445c6a687374786b7f7c707370787f7b7e7a7b7a7b707368707e7a7f7c7b6c6a7e7f7c";
+                const flag = xorDecrypt(encryptedFlag, 33);
+                gm.innerHTML='🎉 ТЫ УСЛЫШАЛ ТИШИНУ! 🎉<br><br>✨ KAIROS исчез туда, где время замирает ✨<br><br><strong>'+flag+'</strong>';
+                td.style.color='#ffaa44';
+                ga=false;
+            }else if(!ga)gm.innerHTML='Сначала запусти таймер!';
+            else if(tl!==33)gm.innerHTML=`Не тот момент (сейчас ${tl} сек). Нужно ровно 33.`;
+        };
     </script>
 </body>
 </html>
