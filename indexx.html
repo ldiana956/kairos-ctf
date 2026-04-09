@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIROS — Тайна исчезновения</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#0a0a0a;color:#ccc;font-family:'Courier New',monospace;max-width:900px;margin:0 auto;padding:30px 20px}
+        h1{text-align:center;font-size:3em;letter-spacing:8px;color:#c0c0c0;text-shadow:0 0 5px #555;margin-bottom:10px}
+        .sub{text-align:center;color:#666;border-bottom:1px solid #222;padding-bottom:20px;margin-bottom:30px}
+        .fact{background:#111;border-left:3px solid #666;margin:20px 0;padding:15px 20px;transition:0.2s}
+        .fact:hover{border-left-color:#ffaa44;background:#181818}
+        .timestamp{font-size:10px;color:#444;text-align:right;margin-top:8px}
+        footer{text-align:center;margin-top:50px;color:#222;font-size:11px}
+        #accessZone{text-align:center;margin-top:40px;padding:20px;border-top:1px solid #333}
+        #passwordInput{background:#111;color:#0f0;border:1px solid #0f0;padding:8px 15px;font-family:monospace;font-size:16px;text-align:center;width:220px;margin:10px}
+        #unlockGame{background:#222;color:#0f0;border:1px solid #0f0;padding:8px 20px;font-family:monospace;cursor:pointer;transition:0.2s}
+        #unlockGame:hover{background:#0f0;color:#000}
+        #gameContainer{display:none;margin-top:30px;padding:20px;background:#0d0d0d;border:1px solid #333;border-radius:5px}
+        #startTimerBtn{background:#222;color:#ffaa44;border:1px solid #ffaa44;padding:10px 20px;font-family:monospace;font-size:16px;cursor:pointer;margin:10px;transition:0.2s}
+        #startTimerBtn:hover{background:#ffaa44;color:#000}
+        #timerDisplay{font-size:72px;margin:20px;color:#0f0;font-family:monospace}
+        #catchMomentBtn{background:#222;color:#ffaa44;border:1px solid #ffaa44;padding:10px 20px;font-family:monospace;font-size:16px;cursor:pointer;margin:10px;transition:0.2s}
+        #catchMomentBtn:hover{background:#ffaa44;color:#000}
+        #gameMessage{margin-top:20px;color:#ffaa44;font-size:16px}
+        .error-message{color:#ff6666;margin-top:10px}
+        .hidden-fact{display:none}
+    </style>
+</head>
+<body>
+    <h1>◈ KAIROS ◈</h1>
+    <div class="sub">архив фактов • последние дни • загадка исчезновения</div>
+
+    <div class="fact"><strong>📀 Факт 1:</strong> KAIROS начал свою карьеру с выступлений на подпольных вечеринках в Лондоне.<div class="timestamp">🗓️ 2020</div></div>
+    <div class="fact"><strong>🎧 Факт 2:</strong> KAIROS однажды сказал: «Иногда правда скрыта не на виду, а в том, как устроена страница».<div class="timestamp">🗓️ 2022</div></div>
+    <div class="fact"><strong>🎛️ Факт 3:</strong> KAIROS признался, что обожает работать с шестнадцатеричной системой — «в ней есть своя магия».<div class="timestamp">🗓️ 2023</div></div>
+    <div class="fact"><strong>⏱️ Факт 4:</strong> KAIROS: «Мой любимый XOR-ключ — 33. Он напоминает мне о важном моменте».<div class="timestamp">🗓️ 2024</div></div>
+    <div class="fact"><strong>🔑 Факт 5:</strong> KAIROS: «Чтобы найти правду, нужно сложить два и два... или применить XOR».<div class="timestamp">🗓️ 2025</div></div>
+
+    <div class="hidden-fact" data-hex="6a6068736e7201f19ff195f19cf191f197f195f0aa01f0a0f19bf191f196f191f19a1b01e38af1b6f193f0a2f19bf19901f19cf199f19bf19ff192f195f19101f19cf19401f0a2f0a4f19ff195f0aef0a301f19ef19f0cf19cf191f0a0f0a3f19ff0aef0a8f194f19df0a20d01f19ff19cf19901f19ef0a1f19ff0a0f0a3f19f01f19df194f19cf0aef0aff0a301f19df194f0a0f0a3f19fe39a0f"></div>
+    <div class="hidden-fact" data-hex="6a6068736e7201f19ff195f19cf191f197f195f0aa01f0a0f19bf191f196f191f19a01f19301f199f19cf0a3f194f0a1f193f0adf0af1b01e38af18e01f19ff190f19ff197f191f0af01f0a1f191f196f190f199f0a1f191f0a3f0ad01f193f194f0a8f19901f19cf19101f0a6f191f0a0f0a3f19901f19901f0a0f19ff190f199f0a1f191f0a3f0ad01f199f0a401f19ff190f0a1f191f0a3f19cf19f0f01f1bef19ff0acf0a3f19ff19df0a201f0ae01f0a9f199f0a5f0a1f0a2f0af01f193f0a0f0b00d01f0a6f0a3f19f01f19df19ff192f0a20f01f18e01f19af0aff190f19af0af01f0a1f194f193f194f0a1f0a0e39a0f"></div>
+    <div class="hidden-fact" data-hex="6a6068736e7201f19ff19ef0a2f190f19af199f19bf19ff193f191f19a01f0a0f19ef199f0a0f19ff19b01f0a0f0acf19df19ef19af19ff1930f01f1bbf191f197f195f0aaf19801f19ff0a3f19df194f0a6f194f19c01f19bf19ff19ff0a1f195f199f19cf191f0a3f19ff19801f19901f193f0a1f194f19df194f19cf19cf19ff19801f19df194f0a3f19bf19ff1980f01f1bef19ff0a0f19af194f195f19cf199f19801f193f194f195f0b0f0a301f19b0112120cf0a0f194f19bf0a2f19cf195f19cf19ff19df0a201f19ef0a1f19ff19df194f197f0a2f0a3f19bf0a20f"></div>
+    <div class="hidden-fact" data-hex="6a6068736e7201f19ff0a0f0a3f191f193f199f19a01f196f191f192f191f195f19bf0a21b01e38af183f191f198f19df194f0a101f19ff190f0a1f191f0a3f19cf19ff192f19f01f19ff0a3f0a0f0a6f0b0f0a3f1910f01f1bbf19ff192f195f19101f19ff19c01f195f19ff198f195f0b0f0a301f195f19f01121201f0a0f194f19bf0a2f19cf19501c3a1b501f19cf191f197f19df1990f01f1bcf19401f0a1f191f19cf0adf0a9f1940d01f19cf19401f19ef19ff196f197f1940f01f183f19ff19af0adf19bf19f01f19301f0acf0a3f19ff0a301f19df19ff19df194f19cf0a301f19ff0a3f19bf0a1f19ff194f0a3f0a0f0ae01f19ef0a1f191f193f195f191e39a0f"></div>
+    <div class="hidden-fact" data-hex="6a6068736e7201f19cf191f19ef199f0a0f191f19a01f19301f19ef19ff0a0f19af194f195f19cf194f19d01f0a0f19ff19ff190f0a8f194f19cf199f1991b01e38af1bbf19af0aff0a601c3a1b501f0acf0a3f19f01f19cf19401f19df194f0a0f0a3f19f0d01f19101f19df19ff19df194f19cf0a30f01f180f19af19ff193f19f016a6068736e720f01f1b6f191f19ef19ff19df19cf19901f194f192f19fe39a0f"></div>
+
+    <div id="accessZone">
+        <p>🔐 Если ты расшифровал скрытые послания, введи пароль:</p>
+        <input type="text" id="passwordInput" placeholder="Ключ..." autocomplete="off">
+        <button id="unlockGame">🎧 Открыть портал</button>
+        <div id="passwordError" class="error-message"></div>
+    </div>
+
+    <div id="gameContainer">
+        <div id="gameArea" style="text-align: center;">
+            <p>🎧 Ты открыл портал. Запусти таймер и поймай момент...</p>
+            <button id="startTimerBtn">⏱️ Запустить таймер (100 → 0)</button>
+            <div id="timerDisplay"></div>
+            <button id="catchMomentBtn">🎯 Поймать момент</button>
+            <div id="gameMessage"></div>
+        </div>
+    </div>
+
+    <footer>Последнее обновление архива: 04.03.2025</footer>
+
+    <script>
+        function xorDecrypt(hexStr, key) {
+            let bytes = [];
+            for (let i = 0; i < hexStr.length; i += 2) {
+                bytes.push(parseInt(hexStr.substr(i, 2), 16));
+            }
+            let result = '';
+            for (let i = 0; i < bytes.length; i++) {
+                result += String.fromCharCode(bytes[i] ^ key);
+            }
+            return result;
+        }
+
+        const hiddenDivs = document.querySelectorAll('.hidden-fact');
+        hiddenDivs.forEach(div => {
+            const hex = div.getAttribute('data-hex');
+            if (hex) {
+                const decrypted = xorDecrypt(hex, 33);
+                console.log(decrypted);
+            }
+        });
+
+        let t, tl=100, ga=false, fr=false;
+        const pw = String.fromCharCode(75,65,73,82,79,83);
+        const pi=document.getElementById('passwordInput'), ub=document.getElementById('unlockGame'), gc=document.getElementById('gameContainer'), pe=document.getElementById('passwordError');
+        const st=document.getElementById('startTimerBtn'), td=document.getElementById('timerDisplay'), cm=document.getElementById('catchMomentBtn'), gm=document.getElementById('gameMessage');
+        
+        ub.onclick=()=>{if(pi.value.trim().toUpperCase()===pw){gc.style.display='block';pe.textContent='✅ Пароль верен!';pe.style.color='#0f0';setTimeout(()=>pe.textContent='',2000);}else pe.textContent='❌ Неверный ключ.';};
+        st.onclick=()=>{if(t)clearInterval(t);tl=100;ga=true;fr=false;td.textContent=tl;gm.innerHTML='';td.style.color='#0f0';t=setInterval(()=>{if(tl>0&&ga){tl--;td.textContent=tl;}if(tl===0){clearInterval(t);if(!fr){gm.innerHTML='❌ Время вышло. Попробуй снова.';ga=false;}}},100);};
+        cm.onclick=()=>{if(tl===33&&ga&&!fr){fr=true;clearInterval(t);gm.innerHTML='🎉 ТЫ УСЛЫШАЛ ТИШИНУ! 🎉<br><br>✨ KAIROS исчез туда, где время замирает ✨<br><br><strong>RDGCTF{the_silence_between_the_seconds}</strong>';td.style.color='#ffaa44';ga=false;}else if(!ga)gm.innerHTML='Сначала запусти таймер!';else if(tl!==33)gm.innerHTML=`Не тот момент (сейчас ${tl} сек). Нужно ровно 33.`;};
+    </script>
+</body>
+</html>
